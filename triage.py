@@ -561,7 +561,7 @@ def llm_check(text, intent, post=None):
     labels = "\n".join(f"- {k}: {v}" for k, v in DESCRIPTIONS.items())
     safe_text = re.sub(r"</\s*reply\s*>", r"<\/reply>", text, flags=re.I)
     payload = {
-        "model": os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        "model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
         "temperature": 0,
         "response_format": {"type": "json_object"},
         "messages": [
